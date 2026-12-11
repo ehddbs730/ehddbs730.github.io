@@ -40,7 +40,7 @@ code {
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--line);
 }
-.brand { color: var(--text); font-weight: 700; }
+.brand { color: var(--text); font-weight: 700; white-space: nowrap; margin-right: 16px; }
 .menu { display: flex; gap: 18px; flex-wrap: wrap; }
 .menu a { color: var(--muted); font-size: .95rem; }
 .menu a:hover, .menu a.active { color: var(--accent); text-decoration: none; }
