@@ -65,6 +65,7 @@ h2 { font-size: 1.5rem; margin-top: 0; }
 
 /* ----- 카드 ----- */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 20px 0; }
+.cards.cols-3 { grid-template-columns: repeat(3, 1fr); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
 .card h3 { margin: 0 0 8px; color: var(--accent); font-size: 1.05rem; }
 .card p { margin: 0; color: var(--muted); font-size: .95rem; }
@@ -142,6 +143,7 @@ h2 { font-size: 1.5rem; margin-top: 0; }
 .stack-note { margin: 20px 0 0; font-size: .95rem; }
 
 @media (max-width: 600px) {
+  .cards.cols-3 { grid-template-columns: 1fr; }
   .stack { grid-template-columns: 1fr; gap: 4px; }
   .stack dd { margin-bottom: 10px; }
   .log-body { grid-template-columns: 1fr; }
