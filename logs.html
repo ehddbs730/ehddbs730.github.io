@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>문제 해결 로그 | 강동윤</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="topnav">
+    <a class="brand" href="index.html">강동윤</a>
+    <div class="menu">
+      <a href="index.html#about">About</a>
+      <a href="index.html#project">Project</a>
+      <a href="index.html#progress">Progress</a>
+      <a href="index.html#lab">Lab</a>
+      <a href="logs.html" class="active">Logs</a>
+    </div>
+  </nav>
+
+  <header class="hero small">
+    <p class="eyebrow">Troubleshooting Log</p>
+    <h1>문제 해결 로그</h1>
+    <p class="lead">
+      로그 한 건은 AI가 틀린 지점 하나를 다룹니다.<br>
+      무엇이 틀렸는지, 어떻게 알아차렸는지, 왜 틀렸는지, 어떻게 해결했는지 기록합니다.
+    </p>
+  </header>
+
+  <main>
+    <!-- 새 로그는 이 아래, 맨 위에 추가 (최신순) -->
+
+    <article class="log">
+      <div class="log-head">
+        <span class="log-date">2026-12-11 · 1주차</span>
+        <h2>KVM 설치 확인은 정상이었는데 libvirt 권한이 없었음</h2>
+        <div class="tags"><span>Linux</span><span>KVM</span><span>권한</span></div>
+      </div>
+
+      <dl class="log-body">
+        <dt>상황</dt>
+        <dd>Ubuntu 랩 호스트에 KVM과 Vagrant를 설치한 뒤, 설치가 제대로 됐는지 확인하던 중이었습니다.</dd>
+
+        <dt>AI가 틀린 점</dt>
+        <dd>AI가 안내한 확인 명령 <code>virsh list --all</code>은 내 계정 전용 공간(<code>qemu:///session</code>)에 접속합니다. Vagrant가 쓰는 시스템 공간(<code>qemu:///system</code>)을 시험하지 않아서 권한 문제가 드러나지 않았습니다.</dd>
+
+        <dt>알아차린 근거</dt>
+        <dd><code>groups</code> 결과에 <code>libvirt</code>, <code>kvm</code>이 없었고, <code>virsh -c qemu:///system</code> 접속이 <code>Permission denied</code>로 실패했습니다.</dd>
+
+        <dt>원인</dt>
+        <dd>그룹 추가는 다시 로그인해야 적용되는데, 안내받은 재로그인 단계를 제가 건너뛰었습니다. AI의 확인 명령도 실제 사용 환경을 시험하지 못했습니다.</dd>
+
+        <dt>해결</dt>
+        <dd>재부팅 후 그룹이 적용되었고, 시스템 공간 접속도 정상이 됐습니다.</dd>
+
+        <dt>배운 점</dt>
+        <dd>확인 명령은 오류가 안 나는지가 아니라 실제로 쓸 환경을 시험하는지를 봐야 합니다. 재로그인, 재부팅 같은 단계는 건너뛰지 않습니다.</dd>
+      </dl>
+
+      <p class="links">
+        <a href="https://github.com/ehddbs730/blue-team-quest/blob/main/logs/2026-12-11-libvirt-group-not-applied.md">원본 로그 보기</a>
+      </p>
+    </article>
+
+    <article class="log">
+      <div class="log-head">
+        <span class="log-date">2026-12-11 · 1주차</span>
+        <h2>Private 저장소 clone 인증 실패</h2>
+        <div class="tags"><span>Git</span><span>GitHub</span><span>인증</span></div>
+      </div>
+
+      <dl class="log-body">
+        <dt>상황</dt>
+        <dd>저장소 2개를 만든 뒤 PC에 clone하는데, Public 저장소는 성공하고 Private 저장소만 실패했습니다.</dd>
+
+        <dt>AI가 틀린 점</dt>
+        <dd>"처음 push할 때 브라우저 로그인 창이 뜬다"고 안내했지만, 로그인 창 없이 바로 실패했습니다. AI는 저장된 자격 증명이 없는 깨끗한 PC를 가정했습니다.</dd>
+
+        <dt>알아차린 근거</dt>
+        <dd><code>Invalid username or token</code> 오류. 인증이 필요 없는 Public 저장소는 성공하고, 인증이 필요한 Private 저장소에서만 실패했습니다.</dd>
+
+        <dt>원인</dt>
+        <dd>Windows 자격 증명 관리자에 남아 있던 예전 GitHub 자격 증명이 만료된 상태였습니다. AI는 이 맥락을 몰랐고, 저도 알려 주지 않았습니다.</dd>
+
+        <dt>해결</dt>
+        <dd>자격 증명 관리자에서 <code>git:https://github.com</code> 항목을 지우고 다시 로그인한 뒤 clone했습니다.</dd>
+
+        <dt>배운 점</dt>
+        <dd>Public 저장소 clone 성공은 인증이 정상이라는 뜻이 아닙니다. 다음에는 AI에게 PC의 기존 사용 이력을 먼저 알려 주고, 저장된 자격 증명부터 확인합니다.</dd>
+      </dl>
+
+      <p class="links">
+        <a href="https://github.com/ehddbs730/blue-team-quest/blob/main/logs/2026-12-11-clone-auth-failure.md">원본 로그 보기</a>
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 강동윤 · <a href="https://github.com/ehddbs730">GitHub</a></p>
+  </footer>
+</body>
+</html>
