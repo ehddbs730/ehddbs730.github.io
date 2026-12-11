@@ -40,4 +40,20 @@ h2 { font-size: 1.5rem; margin-top: 0; }
 .card h3 { margin: 0 0 8px; color: var(--accent); }
 .card p { margin: 0; color: var(--muted); }
 
+.section-note { color: var(--muted); margin-top: -8px; }
+
+.timeline { list-style: none; padding: 0; margin: 24px 0 0; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 24px 24px; color: var(--muted); }
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: 8px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--line);
+}
+.timeline li.done { color: var(--text); }
+.timeline li.done::before { background: var(--accent); border-color: var(--accent); }
+.timeline p { margin: 4px 0 0; }
+
+.links { display: flex; gap: 16px; flex-wrap: wrap; }
+.links a::after { content: " →"; }
+
 footer { padding-top: 32px; padding-bottom: 48px; color: var(--muted); font-size: .9rem; }
