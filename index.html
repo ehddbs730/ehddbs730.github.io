@@ -23,12 +23,12 @@
     <p class="eyebrow">Security Portfolio · Blue Team</p>
     <h1>안녕하세요,<br><span class="accent">강동윤</span>입니다.</h1>
     <p class="lead">
-      정보보안을 공부하고 있습니다. 보안 도구를 설치해서 쓰는 데서 그치지 않고,
+      이스트캠프 인프라보안 15기 과정에서 정보보안을 공부하고 있습니다. 보안 도구를 설치해서 쓰는 데서 그치지 않고,
       공격이 어떻게 들어오고 어떻게 잡히는지 직접 만들어 보며 이해하려고 합니다.
     </p>
     <p class="lead">
-      AI를 적극적으로 쓰되, 문제가 생기면 원인을 직접 확인하고 근거를 찾아 해결하는 과정을
-      기록으로 남기고 있습니다. 진행 과정과 시행착오를 여기에 정리합니다.
+      시스템을 직접 설계하고 구축하며, 발생하는 문제를 로그와 기술적 근거를 바탕으로 분석하고 해결합니다.
+      구축 결과뿐만 아니라 문제 해결 과정과 기술적 의사결정도 기록하고 있습니다.
     </p>
   </header>
 
@@ -37,23 +37,35 @@
     <section id="project">
       <h2>Project · Blue Team Quest</h2>
       <p class="section-note">2026.12.07 ~ 2027.03.05 (13주) · 개인 PC 실습 랩</p>
-      <p>내가 만든 웹사이트를, 내가 만든 보안 시스템으로 지키는 프로젝트입니다.</p>
+      <p>
+        내가 만든 웹사이트를, 내가 만든 보안 시스템으로 지키는 프로젝트입니다.
+        상용 솔루션 수준이 목표가 아니라, 영역별로 구현한 기능과 검증 결과를 명확히 보여주는 것이 목표입니다.
+      </p>
+      <h3 class="stack-sub">영역별 결과물 (예정)</h3>
       <div class="cards">
         <article class="card">
           <h3>웹사이트</h3>
-          <p>공격 대상이 될 웹앱을 직접 만들어 격리된 랩에만 띄웁니다.</p>
+          <p>격리망에만 띄우는 공격 대상 웹앱, 서버 구성도</p>
         </article>
         <article class="card">
-          <h3>SIEM / XDR</h3>
-          <p>로그를 모으고 분석하는 관제 시스템을 설치가 아니라 직접 만듭니다.</p>
+          <h3>SIEM</h3>
+          <p>로그 수집 파이프라인, 탐지 규칙</p>
+        </article>
+        <article class="card">
+          <h3>XDR</h3>
+          <p>여러 데이터 소스의 이벤트 연관 분석</p>
         </article>
         <article class="card">
           <h3>ML 이상 탐지</h3>
-          <p>로그를 학습시켜 평소와 다른 수상한 움직임을 잡아냅니다.</p>
+          <p>이상 탐지 모델, 성능 측정 결과</p>
         </article>
         <article class="card">
           <h3>SOAR</h3>
-          <p>탐지에서 대응까지 자동으로 이어지게 연결합니다.</p>
+          <p>탐지 이벤트 기반 자동 대응</p>
+        </article>
+        <article class="card">
+          <h3>통합 검증</h3>
+          <p>공격 발생부터 탐지·대응까지의 전체 기록</p>
         </article>
       </div>
       <p class="links">
@@ -81,6 +93,7 @@
         <li><strong>보안 관제 시스템 (SIEM/XDR)</strong><p>로그 수집과 분석</p></li>
         <li><strong>머신러닝 이상 탐지</strong><p>로그로 수상한 움직임 잡기</p></li>
         <li><strong>자동 대응 (SOAR)</strong><p>탐지에서 대응까지 연결하기</p></li>
+        <li><strong>통합 검증</strong><p>공격부터 탐지·대응까지 전체 흐름 확인</p></li>
       </ol>
     </section>
 
@@ -93,20 +106,8 @@
         <dd class="tags"><span>Git</span><span>GitHub</span><span>GitHub Pages</span><span>Markdown</span><span>Mermaid</span></dd>
         <dt>웹</dt>
         <dd class="tags"><span>HTML</span><span>CSS</span></dd>
-        <dt>AI 도구</dt>
-        <dd class="tags"><span>Claude</span></dd>
       </dl>
-      <h3 class="stack-sub">추가 예정</h3>
-      <dl class="stack planned">
-        <dt>웹앱</dt>
-        <dd class="tags"><span>언어 · 프레임워크 선택 예정</span></dd>
-        <dt>SIEM / XDR</dt>
-        <dd class="tags"><span>로그 수집</span><span>로그 분석</span><span>대시보드</span></dd>
-        <dt>ML 이상 탐지</dt>
-        <dd class="tags"><span>로그 기반 학습 모델</span></dd>
-        <dt>SOAR</dt>
-        <dd class="tags"><span>탐지 → 대응 자동화</span></dd>
-      </dl>
+      <p class="section-note stack-note">웹앱, SIEM, ML 등에 쓸 언어·도구는 단계별로 선택해 추가합니다.</p>
     </section>
 
     <section id="lab">

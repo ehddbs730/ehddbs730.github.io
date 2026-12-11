@@ -13,6 +13,7 @@
       <a href="index.html#about">About</a>
       <a href="index.html#project">Project</a>
       <a href="index.html#progress">Progress</a>
+      <a href="index.html#stack">Stack</a>
       <a href="index.html#lab">Lab</a>
       <a href="logs.html" class="active">Logs</a>
     </div>
@@ -50,7 +51,7 @@
         <dd>재부팅 → 그룹 적용, 접속 정상</dd>
 
         <dt>배운 점</dt>
-        <dd>확인 명령은 실제로 쓸 환경을 시험해야 함. 재로그인·재부팅 단계는 건너뛰지 않기</dd>
+        <dd>확인 명령은 실제로 쓸 환경(<code>qemu:///system</code>)을 시험해야 함. 그룹 변경은 새 로그인 세션부터 적용되므로 <code>groups</code>로 반영 여부 먼저 확인</dd>
       </dl>
 
       <p class="links">
@@ -70,7 +71,7 @@
         <dd>Public 저장소는 clone 성공, Private 저장소만 <code>Invalid username or token</code>으로 실패</dd>
 
         <dt>문제 발생 지점</dt>
-        <dd>저장된 자격 증명이 없는 PC로 가정하고 "로그인 창이 뜬다"고 안내함</dd>
+        <dd>저장된 자격 증명이 없다고 가정하고, 기존 자격 증명을 확인하지 않은 채 clone 진행</dd>
 
         <dt>원인</dt>
         <dd>Windows 자격 증명 관리자에 남아 있던 예전 GitHub 자격 증명이 만료됨</dd>
@@ -79,7 +80,7 @@
         <dd>자격 증명 관리자에서 <code>git:https://github.com</code> 삭제 → 다시 clone → 성공, 새 항목 생성</dd>
 
         <dt>배운 점</dt>
-        <dd>Public clone 성공 ≠ 인증 정상. AI에게 PC 사용 이력을 먼저 알려 주기</dd>
+        <dd>Public 저장소 접근 성공만으로 인증 정상이라 판단할 수 없음. Private 접근 실패 시 저장된 자격 증명의 유효성부터 확인</dd>
       </dl>
 
       <p class="links">

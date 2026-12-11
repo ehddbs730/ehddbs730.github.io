@@ -139,7 +139,7 @@ h2 { font-size: 1.5rem; margin-top: 0; }
 .stack dt { color: var(--muted); font-size: .95rem; padding-top: 2px; }
 .stack dd { margin: 0; }
 .stack-sub { font-size: 1.05rem; margin: 32px 0 0; }
-.stack.planned .tags span { color: var(--muted); border-style: dashed; }
+.stack-note { margin: 20px 0 0; font-size: .95rem; }
 
 @media (max-width: 600px) {
   .stack { grid-template-columns: 1fr; gap: 4px; }
